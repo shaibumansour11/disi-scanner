@@ -37,6 +37,9 @@ embedded dashboard, and zero external services.
 ## Contents
 
 - [Install](#install)
+  - [Use it on any machine](#use-it-on-any-machine)
+  - [Build from source](#build-from-source)
+  - [Use it as a library](#use-it-as-a-library)
 - [Concepts in 60 seconds](#concepts-in-60-seconds)
 - [Use cases](#use-cases)
   - [1. Scan a public website](#1-scan-a-public-website-black-box)
@@ -59,18 +62,93 @@ embedded dashboard, and zero external services.
 
 ## Install
 
-**CLI:**
+### Use it on any machine
+
+You don't need Go, Node or this source code. The dashboard is built into a
+single program.
+
+**1. Install**
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/shaibumansour11/disi-scanner/main/docs-site/public/install.ps1 | iex
+```
+
+macOS or Linux:
 
 ```bash
-# from a checkout of this repository
-go install ./cmd/disiscanner
+curl -fsSL https://raw.githubusercontent.com/shaibumansour11/disi-scanner/main/docs-site/public/install.sh | sh
+```
+
+Or download the file for your system from the
+[latest release](https://github.com/shaibumansour11/disi-scanner/releases/latest),
+extract it, and run `disiscanner` from that folder.
+
+**2. Check it works.** Open a new terminal and run:
+
+```bash
 disiscanner version
 ```
 
-No CGo, no Node — the dashboard is baked into the binary. Builds on Linux,
-macOS and Windows.
+**3. Scan a site you own or have permission to test**
 
-**As a library** (to mount the dashboard in a Gin app):
+```bash
+disiscanner scan --target https://example.com --env prod
+```
+
+Use `--env prod` for live sites: it blocks attack payloads unless you
+explicitly allow them. To scan source code instead, use
+`disiscanner scan --repo .`.
+
+**4. Open the dashboard**, from the same folder you scanned in:
+
+```bash
+disiscanner serve --addr 127.0.0.1:9090
+```
+
+Go to <http://127.0.0.1:9090/disiscanner/ui/> and log in with `admin` /
+`disiscanner`. Press Ctrl+C to stop it.
+
+**Moving results to another machine:** scans are saved in `disiscanner.db`, in
+the folder you ran the scan from. Stop the dashboard, copy that file to the
+other machine, and run step 4 in the folder you copied it to.
+
+**Opening the dashboard from other computers:** set your own login first, then
+listen on all addresses.
+
+```bash
+# macOS / Linux
+export DISISCANNER_USERNAME=yourname DISISCANNER_PASSWORD='a-long-password'
+disiscanner serve --addr 0.0.0.0:9090
+```
+
+```powershell
+# Windows PowerShell
+$env:DISISCANNER_USERNAME = "yourname"; $env:DISISCANNER_PASSWORD = "a-long-password"
+disiscanner serve --addr 0.0.0.0:9090
+```
+
+Then open `http://<that-machine's-IP>:9090/disiscanner/ui/`. You may need to
+allow port 9090 through its firewall. The connection is not encrypted, so only
+do this on a network you trust.
+
+**Updating:** automatic updates are off. Run the install command again to get
+the latest release.
+
+### Build from source
+
+Needs Go 1.26 or newer (no CGo, no Node):
+
+```bash
+git clone https://github.com/shaibumansour11/disi-scanner
+cd disi-scanner
+go install ./cmd/disiscanner
+```
+
+### Use it as a library
+
+To mount the dashboard in a Gin app:
 
 ```bash
 # the module is not published yet, so point Go at your local checkout
