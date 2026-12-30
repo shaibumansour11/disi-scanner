@@ -6,13 +6,11 @@
 # Override the install dir with DISISCANNER_INSTALL_DIR, or the version with DISISCANNER_VERSION.
 set -eu
 
-REPO="${DISISCANNER_REPO:-YOUR-ORG/disiscanner}"
+REPO="${DISISCANNER_REPO:-shaibumansour11/disi-scanner}"
 BIN="disiscanner"
 
 say() { printf '\033[36m==>\033[0m %s\n' "$1"; }
 err() { printf '\033[31merror:\033[0m %s\n' "$1" >&2; exit 1; }
-
-case "$REPO" in YOUR-ORG/*) err "set REPO in this script (or DISISCANNER_REPO) to your release repository" ;; esac
 
 # --- detect platform --------------------------------------------------------
 os="$(uname -s)"

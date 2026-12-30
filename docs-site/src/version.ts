@@ -1,7 +1,7 @@
 /** The DisiScanner release these docs describe. */
 export const DISISCANNER_VERSION = "0.4.19";
-export const RELEASE_URL = `https://github.com/YOUR-ORG/disiscanner/releases/tag/v${DISISCANNER_VERSION}`;
-export const REPO_URL = "https://github.com/YOUR-ORG/disiscanner";
+export const RELEASE_URL = `https://github.com/shaibumansour11/disi-scanner/releases/tag/v${DISISCANNER_VERSION}`;
+export const REPO_URL = "https://github.com/shaibumansour11/disi-scanner";
 
 /**
  * What this release is about, in a few words. Kept here so there is one line to

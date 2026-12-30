@@ -52,7 +52,7 @@ disiscanner sbom --repo . --no-vulns      # components only (no network)
 
 ## `disiscanner update`
 
-Update DisiScanner to the latest [release](https://github.com/YOUR-ORG/disiscanner/releases).
+Update DisiScanner to the latest [release](https://github.com/shaibumansour11/disi-scanner/releases).
 DisiScanner also self-updates automatically (once a day, on your next run); see
 [Updating DisiScanner](/start/updating/).
 

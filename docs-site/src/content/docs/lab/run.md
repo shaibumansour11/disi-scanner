@@ -28,8 +28,8 @@ Localhost only. The lab is intentionally insecure — never deploy or expose it.
 ## Start it
 
 ```bash
-git clone https://github.com/YOUR-ORG/disiscanner
-cd disiscanner/lab
+git clone https://github.com/shaibumansour11/disi-scanner
+cd disi-scanner/lab
 npm install
 npm run dev        # http://localhost:4000
 ```

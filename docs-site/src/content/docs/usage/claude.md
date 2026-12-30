@@ -20,7 +20,7 @@ You:  generate an SBOM for this project
 **With the [Skills CLI](https://skills.sh):**
 
 ```bash
-npx skills add https://github.com/YOUR-ORG/disiscanner --skill disiscanner
+npx skills add https://github.com/shaibumansour11/disi-scanner --skill disiscanner
 ```
 
 Add `--global` for a user-level install that works in every project.
@@ -32,7 +32,7 @@ mkdir -p .claude/skills
 cp -r path/to/disiscanner/skills/disiscanner .claude/skills/disiscanner
 ```
 
-The skill lives in the DisiScanner repo at [`skills/disiscanner/SKILL.md`](https://github.com/YOUR-ORG/disiscanner/tree/main/skills/disiscanner).
+The skill lives in the DisiScanner repo at [`skills/disiscanner/SKILL.md`](https://github.com/shaibumansour11/disi-scanner/tree/main/skills/disiscanner).
 
 ## What Claude will do
 

@@ -2,8 +2,8 @@
 
 > Point it at your app. See every way in.
 
-[![CI](https://github.com/YOUR-ORG/disiscanner/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-ORG/disiscanner/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/YOUR-ORG/disiscanner?include_prereleases&sort=semver)](https://github.com/YOUR-ORG/disiscanner/releases)
+[![CI](https://github.com/shaibumansour11/disi-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/shaibumansour11/disi-scanner/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/shaibumansour11/disi-scanner?include_prereleases&sort=semver)](https://github.com/shaibumansour11/disi-scanner/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 DisiScanner is a self-hosted, open-source **vulnerability scanner and attack-surface

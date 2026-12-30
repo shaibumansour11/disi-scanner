@@ -50,6 +50,6 @@ running binary in place (on Windows the old one is moved aside automatically).
 ## How it works
 
 DisiScanner downloads the release asset for your OS/architecture from
-[GitHub Releases](https://github.com/YOUR-ORG/disiscanner/releases), verifies it is the
+[GitHub Releases](https://github.com/shaibumansour11/disi-scanner/releases), verifies it is the
 right artifact, and swaps it into place atomically. If anything goes wrong the
 current binary is left untouched.

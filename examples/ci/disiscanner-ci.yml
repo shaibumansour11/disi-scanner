@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install DisiScanner
-        run: git clone --depth 1 https://github.com/YOUR-ORG/disiscanner "$RUNNER_TEMP/disiscanner" && cd "$RUNNER_TEMP/disiscanner" && go install ./cmd/disiscanner
+        run: git clone --depth 1 https://github.com/shaibumansour11/disi-scanner "$RUNNER_TEMP/disiscanner" && cd "$RUNNER_TEMP/disiscanner" && go install ./cmd/disiscanner
 
       # Scan the repository (code and supply-chain checks) and fail on new or
       # regressed high/critical findings. --sarif uploads results to the

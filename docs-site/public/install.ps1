@@ -5,12 +5,10 @@
 # %LOCALAPPDATA%\DisiScanner\bin, adding that to your user PATH.
 $ErrorActionPreference = "Stop"
 
-$repo = "YOUR-ORG/disiscanner"
+$repo = "shaibumansour11/disi-scanner"
 
 function Say($m) { Write-Host "==> $m" -ForegroundColor Cyan }
 function Die($m) { Write-Host "error: $m" -ForegroundColor Red; exit 1 }
-
-if ($repo -like "YOUR-ORG/*") { Die "set `$repo in this script to your release repository" }
 
 # --- detect architecture ----------------------------------------------------
 $arch = switch ($env:PROCESSOR_ARCHITECTURE) {

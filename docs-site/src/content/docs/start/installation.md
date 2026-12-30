@@ -21,7 +21,7 @@ irm https://disiscanner.example.com/install.ps1 | iex
 ```
 
 These download the latest prebuilt binary for your OS and architecture from
-[GitHub releases](https://github.com/YOUR-ORG/disiscanner/releases) and put `disiscanner`
+[GitHub releases](https://github.com/shaibumansour11/disi-scanner/releases) and put `disiscanner`
 on your `PATH`. Set `DISISCANNER_VERSION` to pin a version, or `DISISCANNER_INSTALL_DIR`
 (Unix) to choose where it lands.
 
@@ -45,8 +45,8 @@ The binary lands in `$(go env GOPATH)/bin`. Make sure that is on your `PATH`.
 ## From source
 
 ```bash
-git clone https://github.com/YOUR-ORG/disiscanner
-cd disiscanner
+git clone https://github.com/shaibumansour11/disi-scanner
+cd disi-scanner
 go build -o disiscanner ./cmd/disiscanner
 ./disiscanner version
 ```

@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: "1.26" }
-      - run: git clone --depth 1 https://github.com/YOUR-ORG/disiscanner "$RUNNER_TEMP/disiscanner" && cd "$RUNNER_TEMP/disiscanner" && go install ./cmd/disiscanner
+      - run: git clone --depth 1 https://github.com/shaibumansour11/disi-scanner "$RUNNER_TEMP/disiscanner" && cd "$RUNNER_TEMP/disiscanner" && go install ./cmd/disiscanner
       - run: disiscanner ci --repo . --fail-on high --sarif disiscanner.sarif
       - name: Upload SARIF
         if: always()

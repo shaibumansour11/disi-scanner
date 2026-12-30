@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately. Open a
-[GitHub security advisory](https://github.com/YOUR-ORG/disiscanner/security/advisories/new)
+[GitHub security advisory](https://github.com/shaibumansour11/disi-scanner/security/advisories/new)
 for the repository, or email the maintainer listed on the GitHub profile.
 Do not open a public issue for an undisclosed vulnerability.
 

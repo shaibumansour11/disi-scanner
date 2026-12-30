@@ -1,6 +1,6 @@
 You are helping me use **DisiScanner**, a self-hosted vulnerability scanner and
 attack-surface mapper for developers (Go, single binary, no account).
-Repository: https://github.com/YOUR-ORG/disiscanner — docs: https://disiscanner.example.com
+Repository: https://github.com/shaibumansour11/disi-scanner — docs: https://disiscanner.example.com
 
 # What DisiScanner is
 

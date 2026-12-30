@@ -14,7 +14,7 @@ export default defineConfig({
       description:
         "DisiScanner is a self-hosted vulnerability scanner and attack-surface mapper for developers. Point it at your app or repo and see every way in.",
       social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/YOUR-ORG/disiscanner" },
+        { icon: "github", label: "GitHub", href: "https://github.com/shaibumansour11/disi-scanner" },
       ],
       customCss: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "/src/styles/disiscanner-theme.css"],
       favicon: "/favicon.svg",
@@ -37,7 +37,7 @@ export default defineConfig({
         replacesTitle: false,
       },
       editLink: {
-        baseUrl: "https://github.com/YOUR-ORG/disiscanner/edit/main/docs-site/",
+        baseUrl: "https://github.com/shaibumansour11/disi-scanner/edit/main/docs-site/",
       },
       sidebar: [
         {
