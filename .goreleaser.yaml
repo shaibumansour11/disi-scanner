@@ -1,0 +1,55 @@
+# GoReleaser config — cross-platform binaries for every tagged release.
+# https://goreleaser.com   Run locally with:  goreleaser release --clean
+version: 2
+
+project_name: disiscanner
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: disiscanner
+    main: ./cmd/disiscanner
+    binary: disiscanner
+    env:
+      - CGO_ENABLED=0 # pure-Go SQLite (glebarez/sqlite), so no C toolchain
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      # Stamp the version so `disiscanner version` reports the release tag.
+      - -s -w -X disiscanner.buildVersion={{ .Tag }}
+
+archives:
+  - id: disiscanner
+    # Predictable names so install.sh / install.ps1 can build a stable URL:
+    #   disiscanner_linux_amd64.tar.gz , disiscanner_windows_amd64.zip , ...
+    name_template: "disiscanner_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  # The target repository is taken from the git "origin" remote.
+  draft: false
+  prerelease: auto
+  name_template: "DisiScanner {{ .Tag }}"
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"

@@ -1,0 +1,106 @@
+# DisiScanner configuration. Copy to disiscanner.yaml (read automatically from the
+# working directory) or pass --config path/to/file.yaml.
+#
+# Precedence: built-in defaults < this file < DISISCANNER_* environment < flags.
+# Unknown keys are rejected, so a typo never silently disables a setting.
+
+app_name: My API
+
+# dev | staging | prod. Caps the mode: dev allows everything, staging allows
+# active (intrusive with allow_active), prod allows safe (active with
+# allow_active and verified ownership, never intrusive).
+environment: dev
+
+# passive | safe | active | intrusive (always capped by the environment).
+mode: safe
+
+targets:
+  - name: local
+    url: http://localhost:8080
+    # Per-target opt-in for active mode in prod / intrusive in staging.
+    allow_active: false
+    # Default criticality for this target's assets (1.0 if unset).
+    criticality: 1.0
+
+# Only these hosts and paths are ever touched. Empty hosts means each
+# target's own host.
+scope:
+  hosts: []
+  include_paths: []
+  exclude_paths: [/logout]
+
+# Weight findings by how much an asset matters. First match wins.
+criticality:
+  - host: api.example.com
+    path_prefix: /payments
+    value: 1.5
+  - host: "*.marketing.example.com"
+    value: 0.7
+
+rate_limit: 10      # requests per second per host
+concurrency: 4      # checks run in parallel
+check_timeout: 60s
+
+db: disiscanner.db        # scan history (SQLite)
+retention: 2160h    # 90 days
+
+# Scheduled scans (run while `disiscanner serve` is up). Each schedule's mode is a
+# cap; the environment caps it further. Overlapping runs are skipped.
+# schedules:
+#   - name: nightly
+#     cron: "0 3 * * *"          # or @daily, @hourly, "@every 6h"
+#     timezone: Europe/London    # optional; local time otherwise
+#     targets: [local]           # omit for every target
+#     mode: safe
+
+# Alerts for findings that are new or regressed since the previous scan.
+# Secrets can come from DISISCANNER_SLACK_WEBHOOK, DISISCANNER_DISCORD_WEBHOOK and
+# DISISCANNER_SMTP_PASSWORD instead of this file.
+# alerts:
+#   min_severity: high
+#   dashboard_url: https://disiscanner.example.com/disiscanner/ui/
+#   slack:   { webhook_url: "https://hooks.slack.com/services/..." }
+#   discord: { webhook_url: "https://discord.com/api/webhooks/..." }
+#   email:
+#     host: smtp.example.com
+#     port: 587                  # STARTTLS
+#     username: disiscanner
+#     from: disiscanner@example.com
+#     to: [security@example.com]
+#   webhooks:                    # JSON, signed X-DisiScanner-Signature: sha256=HMAC(secret, ts + "." + body)
+#     - url: https://ops.example.com/hooks/disiscanner
+#       secret: change-me
+
+# Optional AI explanations and stakeholder summaries via the Vercel AI
+# Gateway (any provider/model). Off unless enabled AND AI_GATEWAY_API_KEY is
+# set in the environment (the key is never read from this file). Findings are
+# redacted first: evidence bodies are never sent; hosts, IPs, emails, query
+# strings and tokens are masked. The dashboard shows exactly what was sent.
+# ai:
+#   enabled: true
+#   model: anthropic/claude-sonnet-5.5
+
+# Optional links to the sibling tools. Both are auto-detected (DisiScanner probes
+# their health endpoint) and optional; DisiScanner is fully useful with neither.
+# Tokens come from DISISCANNER_PULSE_TOKEN and DISISCANNER_SENTINEL_TOKEN, not this file.
+# integrations:
+#   pulse:
+#     url: http://localhost:7070        # scans register at /pulse/api/test-runs
+#   sentinel:
+#     url: http://localhost:6060        # DisiScanner's exposure score is pushed here
+
+# Only scan inside this daily window (omit to allow any time).
+# window:
+#   start: "02:00"
+#   end: "05:00"
+#   days: [mon, tue, wed, thu, fri]
+#   timezone: Europe/London
+
+# Share this with Sentinel so it can verify DisiScanner's X-DisiScanner-Scan header.
+# Prefer the DISISCANNER_SIGNING_KEY environment variable over committing it here.
+# signing_key: ""
+
+# Dashboard login. The defaults (admin / disiscanner) are refused outside dev.
+# Prefer DISISCANNER_USERNAME / DISISCANNER_PASSWORD / DISISCANNER_JWT_SECRET.
+# username: admin
+# password: disiscanner
